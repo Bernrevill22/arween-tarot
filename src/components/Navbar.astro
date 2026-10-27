@@ -1,0 +1,140 @@
+
+
+---
+// src/components/Navbar.astro
+---
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo">Bruja Arween</a>
+    
+    <!-- Botón hamburguesa para móvil -->
+    <button class="mobile-menu-btn" id="menu-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Enlaces de navegación -->
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Velas</a></li>
+      <li><a href="#sobre-mi">Nosotros</a></li>
+      <!-- Cambiamos el href y le agregamos target="_blank" para que abra en otra pestaña -->
+<li><a href="https://wa.me/524443735476?text=Hola,%20me%20gustaría%20saber%20más." target="_blank" class="nav-btn">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  // Script sencillo para abrir/cerrar el menú en celulares
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    
+    menuBtn?.addEventListener('click', () => {
+      navLinks?.classList.toggle('active');
+      menuBtn.classList.toggle('open');
+    });
+  });
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 2, 20, 0.4);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 1rem 0;
+  }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+  }
+
+  .nav-btn {
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    color: var(--gold-light) !important;
+  }
+
+  .nav-btn:hover {
+    background: var(--gold);
+    color: var(--purple-dark) !important;
+    box-shadow: 0 0 15px var(--gold);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-menu-btn span {
+    width: 30px;
+    height: 3px;
+    background-color: var(--gold);
+    border-radius: 3px;
+    transition: 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-menu-btn { display: flex; }
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 2, 20, 0.95);
+      backdrop-filter: blur(15px);
+      flex-direction: column;
+      padding: 2rem 0;
+      clip-path: circle(0% at 50% -20%);
+      transition: all 0.5s ease-out;
+    }
+    .nav-links.active {
+      clip-path: circle(150% at 50% -20%);
+    }
+  }
+</style>

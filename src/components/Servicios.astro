@@ -1,0 +1,260 @@
+
+---
+// src/components/Servicios.astro
+
+// Agrega aquí todas las imágenes de velas que te pasaron (recuerda guardarlas en public/)
+const galeriaVelas = [
+  {
+    nombre: "Cirio 33 - Preventa",
+    efecto: "",
+    imagen: "/cirio33.jfif",
+    mensajeWa: "Hola, me interesa apartar el Cirio 33 de preventa."
+  },
+  {
+    nombre: "Craneo de serpiente",
+    efecto: "",
+    imagen: "/craneoserpiente.jfif", // <-- Cambia por el nombre de tu segunda imagen en public/
+    mensajeWa: "Hola, me interesa información sobre la vela, Craneo de serpiente."
+  },
+  {
+    nombre: "Doblegado",
+    efecto: "",
+    imagen: "/doblegado.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre la vela, Doblegado."
+  },
+  {
+    nombre: "Kit Amarre y Atracción",
+    efecto: "",
+    imagen: "/kitamarreyatraccion.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre el, Kit Amarre y Atracción."
+  },
+  {
+    nombre: "Kit Amor propio",
+    efecto: "",
+    imagen: "/kitamorpropio.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre el, Kit Amor propio."
+  },
+  {
+    nombre: "Kit Mini Canela",
+    efecto: "",
+    imagen: "/kitminicanela.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre el, Kit Mini Canela."
+  },
+  {
+    nombre: "Kit Mixto",
+    efecto: "",
+    imagen: "/kitmixto.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre el, Kit Mixto."
+  },
+  {
+    nombre: "Mini kit Separación de chile",
+    efecto: "",
+    imagen: "/kitseparaciondechile.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre el, Mini kit de Separación de chile."
+  },
+  {
+    nombre: "Vela de cráneo negro",
+    efecto: "",
+    imagen: "/velacraneonegro.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre las vela, cráneo negro."
+  },
+  {
+    nombre: "Vela cráneo rojo",
+    efecto: "",
+    imagen: "/velacraneorojo.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre la vela, cráneo rojo."
+  },
+  {
+    nombre: "Vela de intención para pareja",
+    efecto: "",
+    imagen: "/velaspareja.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre la vela, intención para pareja."
+  },
+  {
+    nombre: "Vela de unión penetrante",
+    efecto: "",
+    imagen: "/velaunionpenetrante.jfif", // <-- Cambia por el nombre de tu tercera imagen en public/
+    mensajeWa: "Hola, me interesa información sobre la vela, unión penetrante."
+  }
+
+];
+---
+
+<section id="servicios" class="services-section">
+  <div class="container">
+    
+    <!-- TÍTULO ÚNICO DE VELAS CONSAGRADAS -->
+    <div class="section-header">
+      <h2 class="title">Velas <span class="highlight">Consagradas</span></h2>
+      <p class="subtitle">Observa las velas, cirios y trabajos activos que consagramos en el altar.</p>
+      <div class="separator">💀 🕯️ 💀</div>
+    </div>
+
+    <!-- GALERÍA EN FORMATO PÓSTER COMPLETO (SIN RECORTES) -->
+    <div class="candles-grid">
+      {galeriaVelas.map((vela) => (
+        <div class="candle-card">
+          
+          <!-- Contenedor de la imagen que respeta el tamaño vertical completo -->
+          <div class="candle-img-wrapper">
+            <img 
+              src={vela.imagen} 
+              alt={vela.nombre} 
+              class="candle-img" 
+              onerror="this.src='/arwen2222.png'" 
+            />
+          </div>
+
+          <!-- Pie de tarjeta con descripción breve y botón de compra/apartado -->
+          <div class="candle-info">
+            <h4>🕯️ {vela.nombre}</h4>
+            <p>{vela.efecto}</p>
+            <a 
+              href={`https://wa.me/524443735476?text=${encodeURIComponent(vela.mensajeWa)}`} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="book-btn"
+            >
+              Apartar por WhatsApp
+            </a>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .services-section {
+    padding: 6rem 2rem;
+    position: relative;
+    z-index: 20;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight {
+    color: #dc143c;
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.2rem;
+    font-weight: 400;
+    text-shadow: 0 0 15px rgba(220, 20, 60, 0.7);
+  }
+
+  .subtitle {
+    color: #e0d5d5;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .separator {
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    color: #dc143c;
+  }
+
+  /* Grid adaptable para los pósters verticales */
+  .candles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .candle-card {
+    background: #080000;
+    border: 1px solid rgba(197, 155, 39, 0.35);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+  }
+
+  .candle-card:hover {
+    border-color: #dc143c;
+    box-shadow: 0 12px 30px rgba(220, 20, 60, 0.45);
+    transform: translateY(-8px);
+  }
+
+  /* Ajuste clave: sin altura fija para no cortar los pósters */
+  .candle-img-wrapper {
+    width: 100%;
+    background: #050000;
+    padding: 8px 8px 0 8px; /* Pequeño marco interno para que luzca el borde dorado de tu foto */
+  }
+
+  .candle-img {
+    width: 100%;
+    height: auto; /* Muestra el póster completo de arriba a abajo */
+    display: block;
+    border-radius: 6px 6px 0 0;
+    transition: transform 0.4s ease;
+  }
+
+  .candle-info {
+    padding: 1.5rem;
+    text-align: center;
+    background: linear-gradient(to top, #040000, #120000);
+    border-top: 1px solid rgba(197, 155, 39, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .candle-info h4 {
+    font-family: 'Cinzel', serif;
+    color: #c59b27;
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .candle-info p {
+    color: #e0d5d5;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .book-btn {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid #dc143c;
+    background: linear-gradient(135deg, #8b0000, #3a0000);
+    color: white;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .book-btn:hover {
+    background: #dc143c;
+    box-shadow: 0 0 18px rgba(220, 20, 60, 0.8);
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 768px) {
+    .title { font-size: 2.5rem; }
+    .highlight { font-size: 3.4rem; }
+  }
+</style>

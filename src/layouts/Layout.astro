@@ -1,0 +1,78 @@
+
+---
+// src/layouts/Layout.astro
+
+// Esto nos permite pasarle el título de la pestaña desde otras páginas
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Etiqueta crucial para que se vea bien en celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  
+  <!-- Título dinámico -->
+  <title>{title}</title>
+  
+  <!-- Importamos las fuentes una sola vez aquí -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- El <slot /> es como un agujero negro donde Astro inyectará el contenido de tu index.astro -->
+  <slot />
+  
+</body>
+</html>
+
+<style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* MAGIA DE SCROLL (ESTADOS DE ANIMACIÓN) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px); /* Empieza 50px más abajo */
+    transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1); /* Movimiento súper suave */
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0); /* Sube a su posición original */
+  }
+  /* Usamos is:global para que estas variables y estilos apliquen a toda la página */
+  :root {
+    --gold: #c59b27;          /* Dorado ritual / envejecido */
+    --gold-light: #ff4d4d;    /* Ahora los brillos principales serán rojo encendido */
+    --purple-dark: #050000;   /* Negro abismo absoluto */
+    --purple-glow: #8b0000;   /* Resplandor rojo sangre / carmesí */
+    --text-light: #e0d5d5;    /* Blanco ceniza para lectura cómoda */
+    --blood-bright: #dc143c;  /* Carmesí intenso para botones y detalles */
+  }
+
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  body {
+   background-color: #030000;
+    color: white;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+</style>

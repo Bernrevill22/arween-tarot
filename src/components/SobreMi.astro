@@ -1,0 +1,144 @@
+
+---
+// src/components/SobreMi.astro
+---
+<section id="sobre-mi" class="about-section">
+  <div class="container">
+    
+    <!-- Imagen Panorámica del Altar -->
+    <div class="altar-showcase">
+      <div class="altar-frame">
+        <img src="/skeletonfound.jfif" alt="Altar Santa Muerte y Goetia - Bruja Arween" class="altar-img" />
+        <div class="altar-vignette"></div>
+      </div>
+    </div>
+
+    <!-- Texto del Santuario / Guardiana -->
+    <div class="text-content">
+      <h2 class="title">El Santuario de las <span class="highlight">Sombras</span></h2>
+      <h3 class="subtitle">Compromisos con la santa</h3>
+      
+      <p class="history">
+        En nuestro altar convergen las fuerzas antiguas del Ars Goetia —bajo la guía de entidades como Bael, Asmoday y Paimon— junto con el manto sagrado e implacable de la Santa Muerte. No trabajamos con ilusiones; ejecutamos rituales de alta potencia consagrados con fuego, cráneos y sellos ancestrales.
+      </p>
+      <p class="history">
+        Cada velación, pacto y lectura se realiza en un espacio sagrado, confidencial y de absoluto respeto espiritual para abrir caminos de dominio, protección, riqueza y justicia.
+      </p>
+
+      <div class="mystic-symbols">
+        <span>💀</span>
+        <span>🕯️</span>
+        <span>⛧</span>
+        <span>🕯️</span>
+        <span>💀</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about-section {
+    padding: 6rem 2rem;
+    position: relative;
+    z-index: 20;
+    background: linear-gradient(to bottom, transparent, rgba(15, 0, 0, 0.9), transparent);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  /* Contenedor panorámico para que luzcan todos los detalles del altar */
+  .altar-showcase {
+    width: 100%;
+    position: relative;
+  }
+
+  .altar-frame {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(197, 155, 39, 0.5);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.95), 0 0 30px rgba(220, 20, 60, 0.35);
+  }
+
+  .altar-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.7s ease, filter 0.5s ease;
+    filter: contrast(1.08) brightness(0.95);
+  }
+
+  .altar-frame:hover .altar-img {
+    transform: scale(1.03);
+    filter: contrast(1.12) brightness(1.05);
+  }
+
+  /* Sombra interna para fundir los bordes con la oscuridad de la web */
+  .altar-vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 60px rgba(5, 0, 0, 0.85);
+    pointer-events: none;
+  }
+
+  .text-content {
+    max-width: 850px;
+    text-align: center;
+  }
+
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight {
+    color: #dc143c;
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.2rem;
+    font-weight: 400;
+    text-shadow: 0 0 15px rgba(220, 20, 60, 0.7);
+  }
+
+  .subtitle {
+    color: #c59b27;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .history {
+    color: #e0d5d5;
+    font-size: 1.08rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .mystic-symbols {
+    display: flex;
+    gap: 1.5rem;
+    color: #dc143c;
+    font-size: 1.8rem;
+    margin-top: 2rem;
+    justify-content: center;
+    text-shadow: 0 0 12px rgba(220, 20, 60, 0.8);
+  }
+
+  @media (max-width: 768px) {
+    .title { font-size: 2.3rem; }
+    .highlight { font-size: 3.3rem; }
+    .subtitle { font-size: 0.95rem; }
+  }
+</style>

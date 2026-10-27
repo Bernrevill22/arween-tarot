@@ -1,5 +1,8 @@
-// @ts-check
+
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  build: {
+    assets: 'assets' // Esto cambia el nombre de la carpeta prohibida "_astro" a "assets"
+  }
+});
