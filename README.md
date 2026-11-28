@@ -1,43 +1,61 @@
-# Astro Starter Kit: Minimal
+# 🔮 Bruja Arween — Tarot y Magia
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio web de la marca **Bruja Arween**, dedicado a la lectura de tarot y a la venta de velas consagradas y kits rituales.
+
+## ✨ Contenido del sitio
+
+- **Hero** con video de presentación.
+- **Velas Consagradas:** galería de 12 productos (cirios, kits de amarre, atracción, amor propio, canela, separación, velas de cráneo, de pareja y de unión), cada uno con un enlace directo a WhatsApp con mensaje prellenado.
+- **Sobre mí:** presentación de Bruja Arween.
+- **Estética oscura:** fondo cósmico rojo y negro animado.
+
+## 🛠️ Tecnologías
+
+- **Framework:** Astro 7.2.0
+- **Lenguaje:** Astro / HTML / CSS / JavaScript
+- **Node.js:** 22.12.0 o superior
+- Sin frameworks de UI adicionales ni integraciones.
+
+## 📋 Requisitos
+
+- Node.js 22.12.0 o superior
+- npm
+
+## 🚀 Instalación y ejecución
+
+```bash
+# Clona el repositorio
+git clone https://github.com/Bernrevill22/arween-tarot.git
+cd arween-tarot
+
+# Instala las dependencias
+npm install
+
+# Servidor de desarrollo (http://localhost:4321)
+npm run dev
+
+# Compila el sitio para producción (salida en ./dist/)
+npm run build
+
+# Previsualiza la versión compilada
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 📁 Estructura del proyecto
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
+```
+├── public/            # Videos e imágenes (hero, velas, kits)
 ├── src/
+│   ├── components/    # Navbar, Hero, Servicios, SobreMi, Footer
+│   ├── layouts/       # Layout.astro
 │   └── pages/
 │       └── index.astro
+├── astro.config.mjs
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 👤 Autor
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+**Bernardo Hernández Bernal** — Ingeniero en Sistemas Computacionales
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- GitHub: https://github.com/Bernrevill22
